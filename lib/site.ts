@@ -1,8 +1,8 @@
 export const SITE_URL = "https://flint.manasbuilds.me";
 export const SITE_NAME = "Flint";
-export const SITE_TITLE = "Flint – Free Peer-to-Peer File Transfer in Your Browser (WebRTC)";
+export const SITE_TITLE = "Send Large Files Without Uploading | Flint";
 export const SITE_DESCRIPTION =
-  "Send files directly between browsers over WebRTC. No signup, no uploads to a server – drag, drop and share a link or QR code.";
+  "Send files and folders directly between browsers using a one-time link or QR code. Free, encrypted, and no signup or app required.";
 
 export const AUTHOR = {
   name: "Manas Dubey",

@@ -25,7 +25,7 @@ Point the Next.js app at it:
 NEXT_PUBLIC_SIGNALING_URL=ws://127.0.0.1:8787 pnpm dev
 ```
 
-If `NEXT_PUBLIC_SIGNALING_URL` is unset, the frontend falls back to the legacy Railway host for now. Set the env var for local Worker development.
+If `NEXT_PUBLIC_SIGNALING_URL` is unset or empty, the frontend uses the production Worker (`wss://flint-signaling.mddevs21.workers.dev`). Set the env var when running against `wrangler dev` locally.
 
 ## Cloudflare login
 
@@ -51,9 +51,7 @@ NEXT_PUBLIC_SIGNALING_URL=wss://flint-signaling.<your-subdomain>.workers.dev
 
 Clients connect to `${NEXT_PUBLIC_SIGNALING_URL}/${roomId}`.
 
-**Cutover:** once traffic is on Workers, drain and decommission the Railway signaling service.
-
-**Deploys drop all Durable Object WebSockets** (same as restarting the Railway Node process). Clients must reconnect.
+**Deploys drop all Durable Object WebSockets.** Clients must reconnect.
 
 ## Scripts
 

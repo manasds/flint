@@ -79,14 +79,6 @@ const FEATURES = [
     body: "Send many files or a whole folder over one link. The receiver previews names and sizes, then accepts or declines.",
   },
   {
-    title: "Send to nearby devices.",
-    body: "Open Flint on two devices on the same Wi-Fi and pick the other one from the list. No link or QR code needed.",
-  },
-  {
-    title: "Share by link or QR code.",
-    body: "Copy the link, or scan the QR code to move a file from your laptop to your phone.",
-  },
-  {
     title: "Any file type.",
     body: "Documents, photos, videos, archives: Flint sends the raw bytes, unchanged.",
   },
@@ -107,11 +99,11 @@ export default function Home() {
       <section className="flex flex-col items-center gap-10 px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
         <div className="max-w-2xl text-center">
           <h1 className="text-3xl leading-tight font-semibold tracking-tight text-balance text-fg sm:text-[2.75rem]">
-            Peer-to-peer file sharing in your browser
+            Send large files without uploading
           </h1>
           <p className="mx-auto mt-4 max-w-lg text-base text-pretty text-muted">
-            Send files without uploading them anywhere. Flint uses WebRTC to move your file
-            straight to the other device. Free, no signup, no size limit.
+            Flint uses peer-to-peer file transfer to send files and folders directly from your
+            browser to another device. It&apos;s free and works without an account or app.
           </p>
         </div>
         <SendFiles />
@@ -119,6 +111,21 @@ export default function Home() {
 
       <div className="border-t border-line">
         <article className="mx-auto w-full max-w-2xl px-4 py-16 sm:px-6 sm:py-20">
+          <Section title="Transfer files between your phone and PC over Wi-Fi">
+            <p className="leading-relaxed text-muted">
+              Connect both devices to the same Wi-Fi and open Flint on each. Choose your files on
+              the sending device, pick the other device under{" "}
+              <strong className="font-medium text-fg">Send to a nearby device</strong>, and accept
+              the transfer on the receiving device.
+            </p>
+            <p className="mt-3 leading-relaxed text-muted">
+              If the other device doesn&apos;t appear, choose{" "}
+              <strong className="font-medium text-fg">Create share link</strong>. Scan the QR code
+              if you&apos;re receiving on your phone, or open the link on your PC. Keep both tabs
+              open until the transfer finishes.
+            </p>
+          </Section>
+
           <Section title="How WebRTC file transfer works">
             <p className="text-muted">
               Flint is a P2P file transfer tool that runs entirely in your browser. Pick files or a
