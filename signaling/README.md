@@ -25,7 +25,7 @@ Point the Next.js app at it:
 NEXT_PUBLIC_SIGNALING_URL=ws://127.0.0.1:8787 pnpm dev
 ```
 
-If `NEXT_PUBLIC_SIGNALING_URL` is unset, the frontend falls back to the legacy Railway host for now. Set the env var for local Worker development.
+If `NEXT_PUBLIC_SIGNALING_URL` is unset or empty, the frontend uses the production Worker (`wss://flint-signaling.mddevs21.workers.dev`). Set the env var when running against `wrangler dev` locally.
 
 ## Cloudflare login
 
@@ -51,9 +51,7 @@ NEXT_PUBLIC_SIGNALING_URL=wss://flint-signaling.<your-subdomain>.workers.dev
 
 Clients connect to `${NEXT_PUBLIC_SIGNALING_URL}/${roomId}`.
 
-**Cutover:** once traffic is on Workers, drain and decommission the Railway signaling service.
-
-**Deploys drop all Durable Object WebSockets** (same as restarting the Railway Node process). Clients must reconnect.
+**Deploys drop all Durable Object WebSockets.** Clients must reconnect.
 
 ## Scripts
 
@@ -74,3 +72,9 @@ Message types live in [`types.ts`](./types.ts). Behavior matches the previous No
 - `peer-joined` goes only to the other seat
 - `offer` / `answer` / `ice-candidate` relay to the other seat
 - `peer-left` on disconnect; empty rooms hibernate until the next join
+
+## Nearby devices (lobby)
+
+`wss://…/_lobby` joins the **Lobby** Durable Object for the caller's network, keyed from `CF-Connecting-IP` (full IPv4 address, or the IPv6 /64 prefix). Every open Flint tab announces `{ type: "hello", device: { id, name, kind } }` and receives `peers`, then `peer` / `peer-left` updates. A sender picks a device and sends `invite { to, roomId, count, total }`; the server stamps the real `from` and forwards it. The receiver then joins that `roomId` as a normal Room, so the transfer and accept/decline flow are unchanged. `invite-cancel` and `invite-busy` are forwarded the same way.
+
+Clients send `"ping"` every 25 s (answered by a hibernation auto-response). An alarm drops sockets that stop pinging, so sleeping laptops leave the list.

@@ -1,8 +1,14 @@
 import type { Role, SignalMessage } from "./types";
 
-const SIGNALING_URL = (
-  process.env.NEXT_PUBLIC_SIGNALING_URL ?? "wss://flintmanasbuilds.up.railway.app"
-).replace(/\/$/, "");
+/** Production Worker when `NEXT_PUBLIC_SIGNALING_URL` is unset or blank (e.g. placeholder in Vercel). */
+export const DEFAULT_SIGNALING_URL = "wss://flint-signaling.mddevs21.workers.dev";
+
+function resolveSignalingUrl(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SIGNALING_URL?.trim();
+  return (fromEnv || DEFAULT_SIGNALING_URL).replace(/\/$/, "");
+}
+
+export const SIGNALING_URL = resolveSignalingUrl();
 
 const MAX_OUTBOX = 500;
 /** How long to keep retrying "Role taken" after a reconnect (old socket lingering). */

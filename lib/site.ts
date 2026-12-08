@@ -1,8 +1,8 @@
 export const SITE_URL = "https://flint.manasbuilds.me";
 export const SITE_NAME = "Flint";
-export const SITE_TITLE = "Flint – Free Peer-to-Peer File Transfer in Your Browser (WebRTC)";
+export const SITE_TITLE = "Send Large Files Without Uploading | Flint";
 export const SITE_DESCRIPTION =
-  "Send files directly between browsers over WebRTC. No signup, no uploads to a server – drag, drop and share a link or QR code.";
+  "Send files and folders directly between browsers using a one-time link or QR code. Free, encrypted, and no signup or app required.";
 
 export const AUTHOR = {
   name: "Manas Dubey",
@@ -36,6 +36,11 @@ export const FAQ: { question: string; answer: string }[] = [
     question: "Does it work on mobile?",
     answer:
       "Yes, in modern mobile browsers with WebRTC support, such as Chrome and Safari. Scan the QR code to open the link, and keep the tab in the foreground, since mobile browsers may pause background tabs.",
+  },
+  {
+    question: "Can I send to my other device without a link or QR code?",
+    answer:
+      "Yes, if both are on the same network. Open Flint on both devices and each shows the other under Send to a nearby device. Flint finds them by their shared public internet address, so devices on a VPN or using different connections (for example Wi-Fi and mobile data) won't see each other; use the link instead. Anyone else behind the same address, like on shared office Wi-Fi, can also see your device name, and nothing downloads until you accept.",
   },
   {
     question: "Can several people download from the same link?",
