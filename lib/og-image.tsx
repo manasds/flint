@@ -44,7 +44,7 @@ export function renderOgImage() {
         <div style={{ marginTop: 28, fontSize: 32, color: "#a0a0a0" }}>
           WebRTC · No signup · No uploads to a server
         </div>
-        <div style={{ marginTop: "auto", fontSize: 26, color: "#6b6b6b" }}>flint.manasbuilds.me</div>
+        <div style={{ marginTop: "auto", fontSize: 26, color: "#6b6b6b" }}>flint.manasdubey.com</div>
       </div>
     ),
     ogSize,
