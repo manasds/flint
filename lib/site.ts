@@ -1,4 +1,4 @@
-export const SITE_URL = "https://flint.manasbuilds.me";
+export const SITE_URL = "https://flint.manasdubey.com";
 export const SITE_NAME = "Flint";
 export const SITE_TITLE = "Send Large Files Without Uploading | Flint";
 export const SITE_DESCRIPTION =
@@ -6,8 +6,8 @@ export const SITE_DESCRIPTION =
 
 export const AUTHOR = {
   name: "Manas Dubey",
-  url: "https://www.manasbuilds.me",
-  projectUrl: "https://www.manasbuilds.me/projects/flint",
+  url: "https://www.manasdubey.com",
+  projectUrl: "https://www.manasdubey.com/projects/flint",
 };
 
 /**
